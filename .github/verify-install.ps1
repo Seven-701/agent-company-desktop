@@ -15,16 +15,54 @@ function Install-TestPackage {
   if(!(Test-Path -LiteralPath (Join-Path $root 'resources\app.asar'))){throw 'No app data'}
   Write-Output 'Installation passed'
 }
+# MainWindowHandle only reports visible windows. Check the hidden UI on the
+# runner by title and process ID, then use a normal close request.
+Add-Type -TypeDefinition @'
+using System;
+using System.Text;
+using System.Runtime.InteropServices;
+public static class InstalledAppWindow {
+  delegate bool Visit(IntPtr h, IntPtr data);
+  [DllImport("user32.dll")] static extern bool EnumWindows(Visit visit, IntPtr data);
+  [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+  [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr h,StringBuilder text,int length);
+  [DllImport("user32.dll")] static extern bool IsHungAppWindow(IntPtr h);
+  [DllImport("user32.dll")] static extern bool PostMessage(IntPtr h,uint msg,IntPtr w,IntPtr l);
+  public static IntPtr Find(uint processId){
+    IntPtr found=IntPtr.Zero;
+    EnumWindows((hwnd,unused)=>{
+      uint owner;
+      GetWindowThreadProcessId(hwnd,out owner);
+      if(owner!=processId)return true;
+      var title=new StringBuilder(160);
+      GetWindowText(hwnd,title,160);
+      if(title.ToString()=="Agent Company" && !IsHungAppWindow(hwnd)){
+        found=hwnd;
+        return false;
+      }
+      return true;
+    },IntPtr.Zero);
+    return found;
+  }
+  public static bool Close(IntPtr h,uint processId){
+    if(h==IntPtr.Zero || Find(processId)!=h)return false;
+    return PostMessage(h,0x10,IntPtr.Zero,IntPtr.Zero);
+  }
+}
+'@
 function Test-FirstWindow {
   $p=Start-Process -FilePath $exe -ArgumentList '--disable-gpu' -WindowStyle Hidden -PassThru
   for($i=0;$i -lt 40;$i++){
     Start-Sleep -Milliseconds 500
     $p.Refresh()
     if($p.HasExited){throw 'Startup failed'}
-    if($p.MainWindowHandle -ne 0 -and (Test-Path -LiteralPath $db)){break}
+    $window=[InstalledAppWindow]::Find($p.Id)
+    if($window -ne [IntPtr]::Zero -and (Test-Path -LiteralPath $db)){break}
   }
-  if(!$p.Responding -or $p.MainWindowTitle -notlike 'Agent Company*'){throw 'No responsive window'}
-  if(!$p.CloseMainWindow() -or !$p.WaitForExit(15000)){throw 'Could not close main window'}
+  if(!(Test-Path -LiteralPath $db)){throw 'Profile was not initialized'}
+  if($window -eq [IntPtr]::Zero){throw 'No responsive window'}
+  Start-Sleep -Seconds 2
+  if(![InstalledAppWindow]::Close($window,$p.Id) -or !$p.WaitForExit(15000)){throw 'Could not close main window'}
   Write-Output 'Installed application started and closed cleanly'
 }
 function Uninstall-TestPackage {

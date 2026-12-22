@@ -16,17 +16,21 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
       - run: npm.cmd ci
+        if: inputs.installer_sha256 == ''
       - run: npm.cmd test
+        if: inputs.installer_sha256 == ''
       - run: npm.cmd run dist
+        if: inputs.installer_sha256 == ''
       - run: npm.cmd run smoke
+        if: inputs.installer_sha256 == ''
       - name: Download release for independent installation test
         if: github.event_name == 'workflow_dispatch' && inputs.installer_sha256 != ''
         shell: pwsh
