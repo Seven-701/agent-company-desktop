@@ -1,0 +1,27 @@
+name: 故障反馈 / Bug report
+description: 使用模拟数据复现问题 / Reproduce with synthetic data
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "公开可见。请勿上传凭据、聊天、路径、日志、数据库或私人截图。Public form. No secrets or personal data. Use Security for sensitive issues."
+  - type: input
+    id: version
+    attributes:
+      label: 软件与 Windows 版本 / App and Windows versions
+      placeholder: "1.5.0-beta.1, Windows 11 x64"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Reproduction steps
+      description: 使用虚构数据 / Use synthetic data.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 期望与实际结果 / Expected and actual results
+    validations:
+      required: true

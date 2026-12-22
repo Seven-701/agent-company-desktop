@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Agent Company</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="locale.js"></script>
+  <script defer src="company-links.js"></script>
+  <script defer src="hive.js"></script>
+  <script defer src="model-picker.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="company-ui.js"></script>
+  <script defer src="hub.js"></script>
+  <script defer src="market-ui.js"></script>
+  <script defer src="gallery.js"></script>
+  <script defer src="control-ui.js"></script>
+  <script defer src="task-ui.js"></script>
+  <script defer src="welcome.js"></script>
+  <script defer src="workspace-ui.js"></script>
+</head>
+<body>
+  <aside id="side">
+    <header><img class="logo" src="logo.svg" alt="">
+      <b>Agent Company</b><button data-icon="panel" id="foldLeft" title="收起侧栏"></button>
+    </header>
+    <button id="companySwitch"></button>
+    <div class="shortcuts">
+      <button id="new"><i data-icon="compose"></i>新建对话<kbd>Ctrl N</kbd></button>
+      <label class="search"><i data-icon="search"></i><input id="search" placeholder="搜索对话" aria-label="搜索对话"></label>
+    </div>
+    <div class="caption">项目<button data-icon="folderPlus" title="打开本地项目文件夹" id="open"></button></div>
+    <div id="projects"></div>
+    <div id="sideBottom">
+      <button id="tasks"><i data-icon="bars"></i><span></span></button>
+      <button id="market"><i data-icon="store"></i>技能市场</button>
+      <button id="channels"><i data-icon="channels"></i>模型渠道</button>
+      <button id="showFiles"><i data-icon="tree"></i>项目文件<i data-icon="right"></i></button>
+      <button id="settings"><i data-icon="settings"></i>总管设置</button>
+      <button id="privacy"><i data-icon="shield"></i><span></span></button>
+      <div class="preferences">
+        <button id="language" title="English / 简体中文"><i data-icon="globe"></i><span></span></button>
+        <div id="appearance" role="group">
+          <button data-mode="light" data-icon="sun"></button>
+          <button data-mode="dark" data-icon="moon"></button>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="resize" id="leftBar"></div>
+  <main>
+    <header><button data-icon="panel" id="unfold" title="展开侧栏"></button><i data-icon="folder"></i>
+      <span id="crumb"></span><i data-icon="right"></i><strong id="title"></strong>
+      <button data-icon="search" id="quick"></button>
+      <button data-icon="plus" id="another" title="新建对话"></button>
+      <button data-icon="hive" id="reveal" title="展开调度台"></button>
+    </header>
+    <div id="conversation">
+      <div id="welcome">
+        <img class="welcomeLogo" src="logo.svg" alt="">
+        <h1></h1><p></p><button class="accent" id="setup"><i data-icon="settings"></i>配置总管</button><button id="welcomeTeams" type="button"><i data-icon="building"></i><span></span></button><div id="connectionHint" hidden></div>
+      </div>
+      <button id="older" hidden></button>
+      <div id="messages"></div>
+    </div>
+    <div id="dock">
+      <button id="latest" hidden><i data-icon="down"></i><span></span></button>
+      <form id="decision" hidden>
+        <b id="decisionTitle"></b><p id="decisionText"></p>
+        <textarea maxlength="4000" rows="2" id="decisionInput" required></textarea>
+        <button class="accent" id="decisionSend"></button>
+      </form>
+      <div id="routing"><button id="routeAuto"></button><button id="routeDiscuss"></button>
+        <button id="controls"><i data-icon="channels"></i><span></span></button>
+        <button id="consult"></button></div>
+      <div id="composer">
+        <textarea id="input" maxlength="32000" rows="2" placeholder="给 Agent 1 发送消息…" aria-label="消息"></textarea>
+        <div class="row"><button id="model"></button><button id="enqueue" type="button" hidden></button><button id="send" class="accent" title="发送消息"></button></div>
+      </div>
+      <div class="hint">Enter 发送<span>·</span>Shift + Enter 换行</div>
+    </div>
+  </main>
+  <div class="resize" id="rightBar"></div>
+  <section id="board">
+    <header><i data-icon="hive"></i><b>蜂窝调度台</b><button id="workRoles"></button><button id="expand" data-icon="expand" title="全屏调度台"></button><button id="foldRight" data-icon="panel" title="收起调度台"></button></header>
+    <div id="canvas">
+      <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="团队蜂窝画布">
+        <defs>
+          <linearGradient id="honey" x2=".65" y2="1"><stop stop-color="#ffdb66"/><stop offset="1" stop-color="#ff9f17"/></linearGradient>
+          <linearGradient id="ocean" x2=".5" y2="1"><stop class="sky"/><stop offset="1" class="sea"/></linearGradient>
+        </defs>
+        <g id="network"></g>
+        <g id="world"></g>
+      </svg>
+      <div id="online"><em></em><span>待配置</span></div>
+      <button id="linkView" type="button" aria-pressed="false"></button>
+      <div class="tools">
+        <button id="minus" data-icon="minus" title="缩小"></button><button id="percent" title="恢复 100%"></button><button id="plus" data-icon="plus" title="放大"></button>
+        <button id="fit" data-icon="focus" title="居中适应"></button>
+      </div>
+      <div id="guide">拖动画布平移 · 滚轮缩放</div>
+    </div>
+    <footer><span><em></em>总管</span><span><em></em>员工 <b id="count">0</b></span><span><em></em>技能 <b id="skillCount">0</b></span></footer>
+  </section>
+  <dialog id="intro" aria-labelledby="introTitle"></dialog>
+  <dialog id="approval"></dialog>
+  <dialog id="modal"></dialog>
+  <dialog id="hub"></dialog>
+  <dialog id="editor"></dialog>
+  <div id="toast" hidden role="status"></div>
+</body>
+</html>

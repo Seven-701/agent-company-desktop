@@ -1,0 +1,39 @@
+{
+  "name": "agent-company",
+  "productName": "Agent Company",
+  "version": "1.5.0-beta.1",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test engine.test.js market.test.js indexer.test.js stream.test.js models.test.js company.test.js performance.test.js release.test.js",
+    "smoke": "electron smoke-release.js",
+    "dist": "node prepare-release.js && electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "ajv": "8.20.0",
+    "electron-updater": "6.8.11",
+    "yaml": "2.9.1"
+  },
+  "description": "Agent Company desktop workspace for coordinating AI agents",
+  "author": "Agent Company contributors",
+  "license": "Apache-2.0",
+  "repository": "github:Seven-701/agent-company-desktop",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "overrides": {
+    "tar@7": "^8.0.0",
+    "semver@7": "^7.8.6",
+    "minimatch@9": "^11.0.8",
+    "minimatch@10": "^11.0.8",
+    "@electron/asar": "4.3.4",
+    "rimraf@2": "6.1.6",
+    "glob@14": "^15.0.9"
+  }
+}

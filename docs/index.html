@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Agent Company · Windows</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.7 "Segoe UI", "Microsoft YaHei",sans-serif;color:light-dark(#202124,#fbfbfc);background:light-dark(#fff,#17181c)}
+main{max-width:1160px;padding:0 5vw;margin:auto}
+nav,footer{display:flex;align-items:center;gap:12px;padding:24px 0}
+nav b{font-size:19px;letter-spacing:-.5px;margin-right:auto}
+a{color:inherit;text-underline-offset:4px}nav a,footer a{font-size:14px}
+header{text-align:center;padding:clamp(36px,6vw,78px) 0 38px}
+h1{font-size:clamp(36px,5.5vw,70px);line-height:1.22;letter-spacing:-.045em;margin:16px 0}
+h1 span{color:light-dark(#c35d00,#ffad29)}
+p,small{color:light-dark(#59616f,#bcbeca)}
+header p{max-width:540px;margin:20px auto 28px;text-wrap:balance}
+.cta{display:inline-block;border-radius:14px;background:linear-gradient(110deg,#ffc340,#ff9411);padding:12px 26px;font-weight:650;color:#291900;text-decoration:none}
+small{display:block;margin:12px auto;font-size:13px}
+.preview{width:100%;border:1px solid #95959540;border-radius:18px;box-shadow:0 22px 60px #7f6b4620}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;padding:48px 0}
+h2{margin:0;font-size:20px}
+footer{flex-wrap:wrap;border-top:1px solid #9994}
+</style>
+<main>
+<nav><img src="logo.svg" width="36" alt=""><b>Agent Company</b><a href="Agent-Company-Source-1.5.0-beta.1.zip">下载源码</a></nav>
+<header>
+<b>Windows x64　·　1.5.0-beta.1 测试版</b>
+<h1>你定目标，<span>总管来分工。</span></h1>
+<p>和一个总管对话，在蜂窝调度台上看整个 AI 团队协作。<br>日常交流直接回答，复杂任务分给合适的员工。</p>
+<a class="cta" href="Agent-Company-Setup-1.5.0-beta.1-x64.exe" download>下载 Windows 版 ↓</a>
+<small>约 118 MB　·　未签名公测版　·　<a href="SHA256SUMS.txt">核对 SHA-256</a></small>
+</header>
+<img class="preview" src="workspace.png" alt="Agent Company 示例工作区，项目、总管对话和蜂窝画布">
+<section>
+<article><h2>从模板开始组建团队</h2><p>预览八种内置团队的岗位与流程，给成员保存项目经验，或将自己的分工整理成模板分享。</p></article>
+<article><h2>协作与验收</h2><p>开工前核对团队分工，设置每轮调用上限。在全公司待办里查看进展，定位需要你处理的任务。</p></article>
+<article><h2>选择自己的渠道</h2><p>接入本机 CLI、API 或本地模型。无需另装 Node.js。模型与账号需自行准备，第三方服务可能收费。</p></article>
+</section>
+<img class="preview" src="templates.png" alt="公司模板市场的内置团队与岗位预览">
+<footer><b>Agent Company</b><a href="LICENSE">Apache-2.0</a><a href="PRIVACY.md">隐私说明</a><a href="RISKS.md">风险说明</a><a href="TERMS.md">使用条款</a><a href="CHANGELOG.md">版本记录</a></footer>
+</main></html>

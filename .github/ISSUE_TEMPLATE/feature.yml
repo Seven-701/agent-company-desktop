@@ -1,0 +1,15 @@
+name: 功能建议 / Feature request
+description: 分享你想解决的问题 / Describe the problem you want to solve
+title: "[Idea] "
+body:
+  - type: textarea
+    id: usecase
+    attributes:
+      label: 你希望完成什么 / What are you trying to do?
+      description: 公开可见，请用虚构示例。Public form. Use fictional examples only.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: 建议的使用流程 / Suggested workflow

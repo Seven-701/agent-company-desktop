@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 268">
+  <style>
+    .left { fill:#101729 }
+    .right { fill:#616977 }
+    @media (prefers-color-scheme:dark) {
+      .left { fill:#e2e8f0 }
+      .right { fill:#999fa8 }
+    }
+  </style>
+  <defs>
+    <linearGradient id="honey" x1=".2" y1="0" x2=".8" y2="1">
+      <stop stop-color="#ffcf4b"/><stop offset="1" stop-color="#f79b05"/>
+    </linearGradient>
+    <path id="cell" d="M-10-74 Q0-80 10-74 L60-45 Q70-39 70-27 V27 Q70 39 60 45 L10 74 Q0 80-10 74 L-60 45 Q-70 39-70 27 V-27 Q-70-39-60-45Z"/>
+  </defs>
+  <use href="#cell" class="left" transform="translate(66 194) scale(.92)"/>
+  <use href="#cell" class="right" transform="translate(206 194) scale(.92)"/>
+  <use href="#cell" fill="url(#honey)" transform="translate(136 80)"/>
+  <circle cx="136" cy="80" r="15.5" fill="#fff9eb"/>
+</svg>

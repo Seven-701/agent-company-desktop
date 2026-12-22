@@ -1,0 +1,85 @@
+appId: com.agentcompany.desktop
+productName: Agent Company
+copyright: Copyright 2026 Agent Company contributors
+directories:
+  output: dist
+electronDist: node_modules/electron/dist
+npmRebuild: false
+asar: true
+publish:
+  provider: github
+  owner: Seven-701
+  repo: agent-company-desktop
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  onlyLoadAppFromAsar: true
+  enableEmbeddedAsarIntegrityValidation: true
+files:
+  - package.json
+  - main.js
+  - preload.js
+  - renderer.js
+  - index.html
+  - style.css
+  - icon-dark.png
+  - icon-light.png
+  - logo.svg
+  - antigravity.js
+  - api-stream.js
+  - catalog-worker.js
+  - codex-stream.js
+  - companies.js
+  - company-links.js
+  - company-ui.js
+  - directory.js
+  - engine.js
+  - feeds.js
+  - hive.js
+  - hub.js
+  - indexer.js
+  - locale.js
+  - market-ui.js
+  - market.js
+  - mcp.js
+  - model-picker.js
+  - models.js
+  - plugins.js
+  - blueprints.js
+  - gallery.js
+  - control.js
+  - control-ui.js
+  - tasks.js
+  - task-ui.js
+  - updates.js
+  - welcome.js
+  - workspace.js
+  - workspace-ui.js
+  - agy-chat.json
+  - "!data/**"
+  - "!**/*.test.js"
+  - "!**/*.sqlite*"
+extraResources:
+  - agy-chat.json
+  - LICENSE
+  - NOTICE
+  - from: build/THIRD-PARTY-NOTICES.txt
+    to: THIRD-PARTY-NOTICES.txt
+win:
+  icon: build/app.ico
+  artifactName: Agent-Company-Setup-${version}-${arch}.${ext}
+  target: nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  allowElevation: false
+  createDesktopShortcut: true
+  shortcutName: Agent Company Desktop
+  deleteAppDataOnUninstall: false
+  runAfterFinish: false
+  installerLanguages:
+    - en_US
+    - zh_CN
+  language: 2052
